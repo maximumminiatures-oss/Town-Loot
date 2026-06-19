@@ -164,7 +164,7 @@ button {
 
 .dashboard-head {
   display: grid;
-  grid-template-columns: 1fr 150px 120px;
+  grid-template-columns: 1fr 150px 120px 150px;
   gap: 14px;
   align-items: stretch;
   margin-bottom: 16px;
@@ -182,6 +182,19 @@ button {
 .score strong {
   margin-top: 5px;
   font-size: 1.25rem;
+}
+
+.save-button {
+  min-height: 74px;
+  padding: 12px;
+  color: #fff;
+  background: #b45309;
+  font-weight: 850;
+}
+
+.save-button:disabled {
+  cursor: default;
+  background: #64748b;
 }
 
 .chart-grid,

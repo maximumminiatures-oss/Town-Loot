@@ -23,3 +23,10 @@ The app runs at `http://127.0.0.1:5173`.
 The API runs at `http://127.0.0.1:5050`.
 
 If MongoDB is not running, the API still generates treasure but skips database persistence.
+
+## Saving Settlements
+
+Generate a treasure report first, then click **Save Settlement** on the dashboard.
+
+- If MongoDB is connected, the settlement is saved through the Express API.
+- If MongoDB is not connected, the app saves the settlement in browser local storage so the UI is still usable while learning.

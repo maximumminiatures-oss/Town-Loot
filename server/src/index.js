@@ -42,16 +42,19 @@ app.get("/api/health", (_request, response) => {
 
 app.post("/api/settlements/generate", async (request, response) => {
   const treasure = generateSettlementTreasure(request.body);
+  response.status(201).json({
+    ...treasure,
+    persisted: false
+  });
+});
 
+app.post("/api/settlements", async (request, response) => {
   if (!databaseReady) {
-    response.status(201).json({
-      ...treasure,
-      persisted: false
-    });
+    response.status(503).json({ error: "MongoDB is not connected." });
     return;
   }
 
-  const saved = await Settlement.create(treasure);
+  const saved = await Settlement.create(request.body);
   response.status(201).json({
     ...saved.toObject(),
     persisted: true

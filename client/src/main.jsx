@@ -16,6 +16,7 @@ import {
 import "./styles.css";
 
 const API_BASE = "http://127.0.0.1:5050/api";
+const LOCAL_SAVES_KEY = "settlement-treasure-saves";
 const palette = ["#0f766e", "#b45309", "#334155", "#7c3aed", "#be123c"];
 
 const defaultForm = {
@@ -34,6 +35,7 @@ function App() {
   const [saved, setSaved] = useState([]);
   const [status, setStatus] = useState("Ready to appraise a settlement.");
   const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     loadSavedSettlements();
@@ -48,12 +50,14 @@ function App() {
   }, [treasure]);
 
   async function loadSavedSettlements() {
+    const localSaved = readLocalSettlements();
+
     try {
       const response = await fetch(`${API_BASE}/settlements`);
       const data = await response.json();
-      setSaved(data);
+      setSaved([...localSaved, ...data]);
     } catch {
-      setSaved([]);
+      setSaved(localSaved);
     }
   }
 
@@ -77,13 +81,56 @@ function App() {
         body: JSON.stringify(form)
       });
       const data = await response.json();
-      setTreasure(data);
-      setStatus(data.persisted ? "Generated and saved to MongoDB." : "Generated in mock mode. Start MongoDB to save results.");
-      await loadSavedSettlements();
+      setTreasure({
+        ...data,
+        saved: false
+      });
+      setStatus("Generated a treasure report. Save it when you like this result.");
     } catch {
       setStatus("The API is not running yet. Start it with npm run server:dev.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function saveSettlement() {
+    if (!treasure) return;
+
+    setSaving(true);
+    setStatus("Saving this settlement...");
+
+    try {
+      const response = await fetch(`${API_BASE}/settlements`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(treasure)
+      });
+
+      if (!response.ok) {
+        throw new Error("MongoDB is not connected.");
+      }
+
+      const savedSettlement = await response.json();
+      setTreasure({
+        ...savedSettlement,
+        saved: true
+      });
+      setStatus("Saved to MongoDB.");
+      await loadSavedSettlements();
+    } catch {
+      const localSettlement = {
+        ...treasure,
+        _id: treasure._id || `local-${Date.now()}`,
+        persisted: false,
+        saved: true,
+        savedLocally: true
+      };
+      const nextSaved = saveLocalSettlement(localSettlement);
+      setTreasure(localSettlement);
+      setSaved(nextSaved);
+      setStatus("Saved in this browser. Start MongoDB later for database persistence.");
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -179,6 +226,9 @@ function App() {
                   <span>Danger Score</span>
                   <strong>{treasure.dangerScore}</strong>
                 </div>
+                <button className="save-button" disabled={saving || treasure.saved} onClick={saveSettlement}>
+                  {treasure.saved ? "Saved" : saving ? "Saving..." : "Save Settlement"}
+                </button>
               </div>
 
               <div className="chart-grid">
@@ -237,13 +287,13 @@ function App() {
       <section className="saved-panel">
         <h2>Saved Settlements</h2>
         {saved.length === 0 ? (
-          <p>No saved settlements yet. MongoDB saves will appear here.</p>
+          <p>No saved settlements yet. Generate a report, then click Save Settlement.</p>
         ) : (
           <div className="saved-list">
             {saved.map((settlement) => (
-              <button key={settlement._id} onClick={() => setTreasure(settlement)}>
+              <button key={settlement._id} onClick={() => setTreasure({ ...settlement, saved: true })}>
                 <strong>{settlement.name}</strong>
-                <span>{settlement.totalValue.toLocaleString()} gp</span>
+                <span>{settlement.totalValue.toLocaleString()} gp{settlement.savedLocally ? " | local" : ""}</span>
               </button>
             ))}
           </div>
@@ -251,6 +301,21 @@ function App() {
       </section>
     </main>
   );
+}
+
+function readLocalSettlements() {
+  try {
+    return JSON.parse(localStorage.getItem(LOCAL_SAVES_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalSettlement(settlement) {
+  const existing = readLocalSettlements().filter((saved) => saved._id !== settlement._id);
+  const nextSaved = [settlement, ...existing].slice(0, 12);
+  localStorage.setItem(LOCAL_SAVES_KEY, JSON.stringify(nextSaved));
+  return nextSaved;
 }
 
 function ChartCard({ title, children }) {
