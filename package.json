@@ -1,0 +1,28 @@
+{
+  "name": "settlement-treasure-calculator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node node_modules/concurrently/dist/bin/concurrently.js \"node node_modules/nodemon/bin/nodemon.js server/src/index.js\" \"node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173 client\"",
+    "server:dev": "node node_modules/nodemon/bin/nodemon.js server/src/index.js",
+    "server:start": "node server/src/index.js",
+    "client:dev": "node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173 client",
+    "client:build": "node node_modules/vite/bin/vite.js build client",
+    "client:preview": "node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4173 client"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.2.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "mongoose": "^8.17.0",
+    "nodemon": "^3.1.10",
+    "recharts": "^3.1.2",
+    "vite": "^7.1.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {}
+}

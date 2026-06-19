@@ -1,0 +1,266 @@
+:root {
+  color: #18201d;
+  background: #f4efe6;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 28px;
+  background:
+    linear-gradient(90deg, rgba(15, 118, 110, 0.08), rgba(180, 83, 9, 0.08)),
+    #f4efe6;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(230px, 340px);
+  gap: 24px;
+  align-items: end;
+  max-width: 1180px;
+  margin: 0 auto 22px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 4.9rem);
+  line-height: 0.95;
+}
+
+.hero p {
+  max-width: 720px;
+  margin: 14px 0 0;
+  color: #475569;
+  font-size: 1.05rem;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #0f766e;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.status-panel,
+.control-panel,
+.dashboard,
+.saved-panel {
+  border: 1px solid rgba(24, 32, 29, 0.14);
+  background: rgba(255, 252, 245, 0.88);
+  box-shadow: 0 18px 44px rgba(31, 41, 55, 0.08);
+}
+
+.status-panel {
+  padding: 18px;
+  border-left: 5px solid #0f766e;
+}
+
+.status-panel span,
+.score span {
+  display: block;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-panel strong {
+  display: block;
+  margin-top: 6px;
+}
+
+.workbench {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 22px;
+  max-width: 1180px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.control-panel,
+.dashboard,
+.saved-panel {
+  padding: 18px;
+}
+
+.control-panel {
+  position: sticky;
+  top: 20px;
+}
+
+.control-panel h2,
+.dashboard h2,
+.saved-panel h2 {
+  margin: 0 0 14px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: #475569;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 10px 11px;
+  color: #172554;
+  background: #fff;
+}
+
+button {
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.control-panel button {
+  width: 100%;
+  padding: 12px 14px;
+  color: #fff;
+  background: #0f766e;
+  font-weight: 800;
+}
+
+.control-panel button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.empty-state {
+  display: grid;
+  min-height: 420px;
+  place-content: center;
+  text-align: center;
+}
+
+.empty-state p {
+  max-width: 420px;
+  color: #64748b;
+}
+
+.dashboard-head {
+  display: grid;
+  grid-template-columns: 1fr 150px 120px;
+  gap: 14px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+.score {
+  display: grid;
+  align-content: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  padding: 12px;
+  background: #fff;
+}
+
+.score strong {
+  margin-top: 5px;
+  font-size: 1.25rem;
+}
+
+.chart-grid,
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.chart-card,
+.details-grid section {
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  padding: 14px;
+  background: #fff;
+}
+
+.chart-card h3,
+.details-grid h3 {
+  margin: 0 0 10px;
+}
+
+.item-list,
+.rumor-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item-list li,
+.rumor-list li {
+  border-left: 3px solid #b45309;
+  padding-left: 10px;
+}
+
+.item-list span {
+  display: block;
+  color: #64748b;
+  font-size: 0.88rem;
+}
+
+.saved-panel {
+  max-width: 1180px;
+  margin: 22px auto 0;
+}
+
+.saved-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.saved-list button {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  color: #172554;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    padding: 18px;
+  }
+
+  .hero,
+  .workbench,
+  .dashboard-head,
+  .chart-grid,
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .control-panel {
+    position: static;
+  }
+}
