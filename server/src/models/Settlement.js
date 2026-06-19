@@ -6,7 +6,10 @@ const ItemSchema = new mongoose.Schema(
     category: String,
     rarity: String,
     value: Number,
-    source: String
+    source: String,
+    level: Number,
+    slots: Number,
+    lot: Number
   },
   { _id: false }
 );
@@ -20,6 +23,7 @@ const SettlementSchema = new mongoose.Schema(
     magic: String,
     faction: String,
     event: String,
+    level: Number,
     totalValue: Number,
     dangerScore: Number,
     coins: {
